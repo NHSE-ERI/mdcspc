@@ -314,6 +314,11 @@ def _build_parser(has_sqlite: bool) -> argparse.ArgumentParser:
         default="spc_summary_from_input.csv",
         help="Summary CSV filename",
     )
+    p_csv.add_argument(
+        "--raw-data-filename",
+        default="spc_raw_data.csv",
+        help="Raw point-level SPC data CSV filename (includes UCL, LCL, mean, phase, rule flags per point)",
+    )
 
     p_csv.add_argument(
         "--title-template",
@@ -382,6 +387,11 @@ def _build_parser(has_sqlite: bool) -> argparse.ArgumentParser:
         "--summary-filename",
         default="spc_summary_from_input.csv",
         help="Summary CSV filename",
+    )
+    p_sql.add_argument(
+        "--raw-data-filename",
+        default="spc_raw_data.csv",
+        help="Raw point-level SPC data CSV filename (includes UCL, LCL, mean, phase, rule flags per point)",
     )
 
     p_sql.add_argument(
@@ -487,6 +497,7 @@ def _main_impl(argv: Optional[list[str]] = None) -> int:
             value_col=args.value_col,
             index_col=args.index_col,
             summary_filename=args.summary_filename,
+            raw_data_filename=args.raw_data_filename,
             title_template=args.title_template,
             y_label=args.y_label,
             y_min=args.y_min,
@@ -521,6 +532,7 @@ def _main_impl(argv: Optional[list[str]] = None) -> int:
             value_col=args.value_col,
             index_col=args.index_col,
             summary_filename=args.summary_filename,
+            raw_data_filename=args.raw_data_filename,
             title_template=args.title_template,
             y_label=args.y_label,
             y_min=args.y_min,

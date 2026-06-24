@@ -1257,6 +1257,7 @@ def export_spc_from_csv(
     value_col: str = "Value",
     index_col: str = "Month",
     summary_filename: str = "spc_summary_from_input.csv",
+    raw_data_filename: str = "spc_raw_data.csv",
     charts_subdir: str = "charts",
     chart_mode: str = "x_only",
     plot_options: Optional[SpcPlotOptions] = None,
@@ -1607,6 +1608,22 @@ def export_spc_from_csv(
             )
 
         print(f"[INFO] Generated {n_series} chart file(s) in: {charts_dir}\n")
+
+        # ------------------------------------------------------------
+        # RAW POINT-LEVEL DATA EXPORT
+        # ------------------------------------------------------------
+        raw_frames: List[pd.DataFrame] = []
+        for key, group_result in multi.by_group.items():
+            df_raw = group_result.data.copy()
+            if df_raw.index.name and df_raw.index.name not in df_raw.columns:
+                df_raw = df_raw.reset_index()
+            raw_frames.append(df_raw)
+
+        if raw_frames:
+            raw_combined = pd.concat(raw_frames, axis=0, ignore_index=True)
+            raw_path = working_dir_path / raw_data_filename
+            raw_combined.to_csv(raw_path, index=False)
+            _log(quiet, f"[INFO] Raw SPC data saved to: {raw_path}")
 
         return summary, multi
 
